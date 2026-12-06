@@ -25,3 +25,5 @@ GitHub Pages বা যেকোনো static hosting-এ repository-র root �
 
 
 Desktop-এ বাম পাশে স্থায়ী নেভিগেশন প্যানেল থাকে; ফোনে সহজে এক হাতে ব্যবহারের জন্য নিচে নেভিগেশন থাকে।
+
+Bornomala Regular/Bold ও আরবি ফন্ট আলাদা onts.css-এ নির্ধারিত; পৃষ্ঠা ও ফর্মে Bornomala স্পষ্টভাবে প্রয়োগ হয়।
