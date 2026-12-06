@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#073d3a">
+  <meta name="theme-color" content="#073e40">
   <meta name="description" content="AF-App — ব্যক্তিগত, অফলাইন-সক্ষম ফারায়েজ হিসাব ও সিরাজী পাঠাগার">
   <title>AF-App | ফারায়েজ হিসাব</title>
   <link rel="manifest" href="manifest.json">
@@ -15,11 +15,12 @@
 </head>
 <body>
   <aside class="app-sidebar" aria-label="অ্যাপ মেনু">
-    <a class="sidebar-brand" href="#calculator" data-page="calculator" aria-label="AF-App মূল পৃষ্ঠা"><img src="icons/logo-bg.jpg" alt=""><span><strong>AF-App</strong><small>ফারায়েজ হিসাব ও সিরাজী পাঠাগার</small></span></a>
+    <a class="sidebar-brand" href="#dashboard" data-page="dashboard" aria-label="AF-App মূল পৃষ্ঠা"><img src="icons/logo-bg.jpg" alt=""><span><strong>AF-App</strong><small>ফারায়েজ হিসাব ও সিরাজী পাঠাগার</small></span></a>
     <div class="sidebar-divider"></div>
     <p class="sidebar-caption">প্রধান মেনু</p>
     <nav class="sidebar-nav" aria-label="প্রধান মেনু">
-      <button class="nav-item active" data-page="calculator"><span aria-hidden="true">▦</span><span class="sidebar-nav-label">হিসাব</span><i aria-hidden="true"></i></button>
+      <button class="nav-item active" data-page="dashboard"><span aria-hidden="true">▦</span><span class="sidebar-nav-label">ড্যাশবোর্ড</span><i aria-hidden="true"></i></button>
+      <button class="nav-item" data-page="calculator"><span aria-hidden="true">⌗</span><span class="sidebar-nav-label">ফারায়েজ হিসাব</span><i aria-hidden="true"></i></button>
       <button class="nav-item" data-page="library"><span aria-hidden="true">▤</span><span class="sidebar-nav-label">সিরাজী পাঠাগার</span><i aria-hidden="true"></i></button>
       <button class="nav-item" data-page="about"><span aria-hidden="true">◉</span><span class="sidebar-nav-label">আমার সম্পর্কে</span><i aria-hidden="true"></i></button>
       <button class="nav-item" data-page="settings"><span aria-hidden="true">⚙</span><span class="sidebar-nav-label">সেটিংস</span><i aria-hidden="true"></i></button>
@@ -28,9 +29,25 @@
     <div class="sidebar-local-card"><span class="sidebar-local-icon" aria-hidden="true">✓</span><div><strong>আপনার তথ্য আপনার কাছেই</strong><small>হিসাব এই ডিভাইসেই থাকে</small></div></div>
     <div class="sidebar-footer">ফি সাবিলিল্লাহ <span>·</span> আল মুয়াফি</div>
   </aside>
-  <header class="app-header"><div><img class="brand-logo" src="icons/logo-bg.jpg" alt="আল মুয়াফি লোগো"><div><p class="header-overline">আল মুয়াফি · ফারায়েজ হিসাব</p><h1>AF-App</h1></div></div><button id="installBtn" class="icon-button" hidden aria-label="হোম স্ক্রিনে যোগ করুন">＋</button></header>
+  <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+  <header class="app-header"><div class="header-breadcrumb"><button id="menuToggle" class="menu-toggle" type="button" aria-label="মেনু খুলুন" aria-expanded="false">☰</button><span>AF-App</span><b aria-hidden="true">/</b><h1 id="topPageTitle">ড্যাশবোর্ড</h1></div><div class="header-actions"><time id="todayDate"></time><button id="installBtn" class="icon-button" hidden aria-label="হোম স্ক্রিনে যোগ করুন">↓</button></div></header>
   <main>
-    <section id="calculator" class="page active" aria-labelledby="calcTitle">
+    <section id="dashboard" class="page dashboard-page active" aria-labelledby="dashboardTitle">
+      <div class="dashboard-welcome">
+        <div class="dashboard-welcome-copy"><p class="dashboard-greeting">আসসালামু আলাইকুম</p><span class="arabic dashboard-arabic-title" lang="ar" dir="rtl">عِلْمُ الْفَرَائِضِ</span><h2 id="dashboardTitle">মুফতি আব্দুল্লাহ আল মুয়াফি</h2><p>ফারায়েজ হিসাব ও সিরাজী পাঠাগার—আপনার ইলমি কাজের সহায়ক।</p></div>
+        <button type="button" class="primary-button dashboard-new-button" data-go-page="calculator"><span aria-hidden="true">＋</span> নতুন হিসাব শুরু করুন</button>
+      </div>
+      <div class="dashboard-stats" aria-label="হিসাবের সারাংশ">
+        <article class="dashboard-stat"><span class="stat-icon stat-green" aria-hidden="true">৳</span><div><small>সর্বশেষ বণ্টনযোগ্য সম্পদ</small><strong id="dashboardEstate">এখনও হিসাব নেই</strong><span>এই ডিভাইসে শেষ সংরক্ষিত হিসাব</span></div></article>
+        <article class="dashboard-stat"><span class="stat-icon stat-gold" aria-hidden="true">♙</span><div><small>সর্বশেষ হিসাবের ওয়ারিশ</small><strong id="dashboardHeirs">—</strong><span>নামসহ আলাদা ওয়ারিশ যোগ করা যায়</span></div></article>
+        <article class="dashboard-stat"><span class="stat-icon stat-blue" aria-hidden="true">✍</span><div><small>সত্যায়নকারী মুফতি</small><strong id="dashboardSigners">১ জন</strong><span>প্রতিবেদনে হাতে স্বাক্ষরের জায়গা থাকে</span></div></article>
+      </div>
+      <div class="dashboard-panels">
+        <article class="dashboard-panel dashboard-recent-panel"><div class="panel-heading"><div><p class="eyebrow">আপনার ডিভাইসে সংরক্ষিত</p><h3>সর্বশেষ হিসাব</h3></div><span class="panel-count">১টি</span></div><div id="latestCalculation" class="latest-calculation"><div class="dashboard-empty-icon" aria-hidden="true">⌗</div><p>এখনও কোনো হিসাব সংরক্ষণ করা হয়নি।</p><small>প্রথম হিসাবটি তৈরি করলে এখানে তার সারাংশ দেখাবে।</small></div></article>
+        <article class="dashboard-panel dashboard-shortcuts-panel"><div class="panel-heading"><div><p class="eyebrow">সহজে শুরু করুন</p><h3>আপনার কাজ</h3></div></div><button type="button" class="dashboard-shortcut" data-go-page="calculator"><span class="shortcut-icon">⌗</span><span><strong>ফারায়েজ হিসাব</strong><small>সম্পদ ও ওয়ারিশের তথ্য দিয়ে হিসাব করুন</small></span><b aria-hidden="true">›</b></button><button type="button" class="dashboard-shortcut" data-go-page="library"><span class="shortcut-icon shortcut-book">▤</span><span><strong>সিরাজী পাঠাগার</strong><small>অধ্যায় ও দলিল দেখে নিন</small></span><b aria-hidden="true">›</b></button><div class="dashboard-private-note"><span aria-hidden="true">✓</span><p>কোনো লগইন নেই। আপনার হিসাব এই ডিভাইসেই থাকে।</p></div></article>
+      </div>
+    </section>
+    <section id="calculator" class="page" aria-labelledby="calcTitle" hidden>
       <div class="page-heading"><p class="eyebrow">Hanafi Fiqh · হিসাব সহায়ক</p><h2 id="calcTitle">উত্তরাধিকার হিসাব</h2><p class="muted">ঋণ, কাফন-দাফন ও বৈধ অসিয়ত বাদ দেওয়ার পরের সম্পদ লিখুন।</p></div>
       <form id="calcForm" novalidate>
         <label class="field estate-field"><span>বণ্টনযোগ্য সম্পদ (৳)</span><input id="estate" name="estate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="যেমন 1000000" required></label>
@@ -84,7 +101,7 @@
     </section>
   </main>
   <footer class="app-footer"><img src="icons/logo-bg.jpg" alt=""><span>AF-App · আল মুয়াফি</span></footer>
-  <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><button class="nav-item active" data-page="calculator"><span>⌗</span><small>হিসাব</small></button><button class="nav-item" data-page="library"><span>▤</span><small>পাঠাগার</small></button><button class="nav-item" data-page="about"><span>◉</span><small>আমার সম্পর্কে</small></button><button class="nav-item" data-page="settings"><span>⚙</span><small>সেটিংস</small></button></nav>
+  <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><button class="nav-item active" data-page="dashboard"><span>▦</span><small>ড্যাশবোর্ড</small></button><button class="nav-item" data-page="calculator"><span>⌗</span><small>হিসাব</small></button><button class="nav-item" data-page="library"><span>▤</span><small>পাঠাগার</small></button><button class="nav-item" data-page="about"><span>◉</span><small>পরিচিতি</small></button><button class="nav-item" data-page="settings"><span>⚙</span><small>সেটিংস</small></button></nav>
   <div id="installPrompt" class="install-prompt" hidden><span>অফলাইনে ব্যবহারের জন্য অ্যাপটি যোগ করুন</span><button id="installAction" class="primary-button">ইনস্টল</button><button id="installDismiss" class="text-button">এখন নয়</button></div>
   <script src="data/siraji.js" defer></script>
   <script src="app.js" defer></script>
