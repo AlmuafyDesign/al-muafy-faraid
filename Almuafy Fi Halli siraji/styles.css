@@ -282,6 +282,7 @@ main{padding:0 24px 28px}
 .dashboard-welcome h2{margin:0;color:#073e40;font-size:clamp(24px,3vw,34px);line-height:1.4}
 .dashboard-welcome-copy>p:last-child{margin:5px 0 0;color:#71857c;font-size:14px;line-height:1.7}
 .dashboard-new-button{flex:none;width:auto;min-height:48px;margin:0;background:#fff;color:#145c45;border:1px solid #cfdfd5;box-shadow:none}
+.dashboard-welcome .dashboard-new-button{background:#fff;color:#064e4d}
 .dashboard-new-button:hover{background:#f8fcf9}
 .dashboard-new-button>span{margin-right:7px;font-size:20px;vertical-align:-1px}
 .dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
