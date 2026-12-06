@@ -3,15 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#054b7c">
+  <meta name="theme-color" content="#073d3a">
   <meta name="description" content="AF-App — ব্যক্তিগত, অফলাইন-সক্ষম ফারায়েজ হিসাব ও সিরাজী পাঠাগার">
   <title>AF-App | ফারায়েজ হিসাব</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/Bornomala-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Bornomala-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="app-header"><div><img class="brand-logo" src="icons/logo-bg.jpg" alt="আল মুয়াফি লোগো"><div><h1>AF-App</h1><p>আল মুয়াফি · ফারায়েজ হিসাব</p></div></div><button id="installBtn" class="icon-button" hidden aria-label="হোম স্ক্রিনে যোগ করুন">＋</button></header>
+  <aside class="app-sidebar" aria-label="অ্যাপ মেনু">
+    <a class="sidebar-brand" href="#calculator" data-page="calculator" aria-label="AF-App মূল পৃষ্ঠা"><img src="icons/logo-bg.jpg" alt=""><span><strong>AF-App</strong><small>ফারায়েজ হিসাব ও সিরাজী পাঠাগার</small></span></a>
+    <div class="sidebar-divider"></div>
+    <p class="sidebar-caption">প্রধান মেনু</p>
+    <nav class="sidebar-nav" aria-label="প্রধান মেনু">
+      <button class="nav-item active" data-page="calculator"><span aria-hidden="true">▦</span><span class="sidebar-nav-label">হিসাব</span><i aria-hidden="true"></i></button>
+      <button class="nav-item" data-page="library"><span aria-hidden="true">▤</span><span class="sidebar-nav-label">সিরাজী পাঠাগার</span><i aria-hidden="true"></i></button>
+      <button class="nav-item" data-page="about"><span aria-hidden="true">◉</span><span class="sidebar-nav-label">আমার সম্পর্কে</span><i aria-hidden="true"></i></button>
+      <button class="nav-item" data-page="settings"><span aria-hidden="true">⚙</span><span class="sidebar-nav-label">সেটিংস</span><i aria-hidden="true"></i></button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-local-card"><span class="sidebar-local-icon" aria-hidden="true">✓</span><div><strong>আপনার তথ্য আপনার কাছেই</strong><small>হিসাব এই ডিভাইসেই থাকে</small></div></div>
+    <div class="sidebar-footer">ফি সাবিলিল্লাহ <span>·</span> আল মুয়াফি</div>
+  </aside>
+  <header class="app-header"><div><img class="brand-logo" src="icons/logo-bg.jpg" alt="আল মুয়াফি লোগো"><div><p class="header-overline">আল মুয়াফি · ফারায়েজ হিসাব</p><h1>AF-App</h1></div></div><button id="installBtn" class="icon-button" hidden aria-label="হোম স্ক্রিনে যোগ করুন">＋</button></header>
   <main>
     <section id="calculator" class="page active" aria-labelledby="calcTitle">
       <div class="page-heading"><p class="eyebrow">Hanafi Fiqh · হিসাব সহায়ক</p><h2 id="calcTitle">উত্তরাধিকার হিসাব</h2><p class="muted">ঋণ, কাফন-দাফন ও বৈধ অসিয়ত বাদ দেওয়ার পরের সম্পদ লিখুন।</p></div>
