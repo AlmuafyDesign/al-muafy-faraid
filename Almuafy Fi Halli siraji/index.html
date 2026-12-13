@@ -10,8 +10,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="preload" href="fonts/Bornomala-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Bornomala-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=18">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="fonts.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <aside class="app-sidebar" aria-label="অ্যাপ মেনু">
@@ -20,7 +20,7 @@
     <p class="sidebar-caption">প্রধান মেনু</p>
     <nav class="sidebar-nav" aria-label="প্রধান মেনু">
       <button class="nav-item active" data-page="dashboard"><span aria-hidden="true">▦</span><span class="sidebar-nav-label">ড্যাশবোর্ড</span><i aria-hidden="true"></i></button>
-      <button class="nav-item" data-page="calculator"><span aria-hidden="true">⌗</span><span class="sidebar-nav-label">ফারায়েজ হিসাব</span><i aria-hidden="true"></i></button>
+      <button class="nav-item" data-page="calculator"><span aria-hidden="true">⌗</span><span class="sidebar-nav-label">ক্যালকুলেটর</span><i aria-hidden="true"></i></button>
       <button class="nav-item" data-page="library"><span aria-hidden="true">▤</span><span class="sidebar-nav-label">সিরাজী পাঠাগার</span><i aria-hidden="true"></i></button>
       <button class="nav-item" data-page="about"><span aria-hidden="true">◉</span><span class="sidebar-nav-label">আমার সম্পর্কে</span><i aria-hidden="true"></i></button>
       <button class="nav-item" data-page="settings"><span aria-hidden="true">⚙</span><span class="sidebar-nav-label">সেটিংস</span><i aria-hidden="true"></i></button>
@@ -44,19 +44,87 @@
       </div>
       <div class="dashboard-panels">
         <article class="dashboard-panel dashboard-recent-panel"><div class="panel-heading"><div><p class="eyebrow">আপনার ডিভাইসে সংরক্ষিত</p><h3>সর্বশেষ হিসাব</h3></div><span class="panel-count">১টি</span></div><div id="latestCalculation" class="latest-calculation"><div class="dashboard-empty-icon" aria-hidden="true">⌗</div><p>এখনও কোনো হিসাব সংরক্ষণ করা হয়নি।</p><small>প্রথম হিসাবটি তৈরি করলে এখানে তার সারাংশ দেখাবে।</small></div></article>
-        <article class="dashboard-panel dashboard-shortcuts-panel"><div class="panel-heading"><div><p class="eyebrow">সহজে শুরু করুন</p><h3>আপনার কাজ</h3></div></div><button type="button" class="dashboard-shortcut" data-go-page="calculator"><span class="shortcut-icon">⌗</span><span><strong>ফারায়েজ হিসাব</strong><small>সম্পদ ও ওয়ারিশের তথ্য দিয়ে হিসাব করুন</small></span><b aria-hidden="true">›</b></button><button type="button" class="dashboard-shortcut" data-go-page="library"><span class="shortcut-icon shortcut-book">▤</span><span><strong>সিরাজী পাঠাগার</strong><small>অধ্যায় ও দলিল দেখে নিন</small></span><b aria-hidden="true">›</b></button><div class="dashboard-private-note"><span aria-hidden="true">✓</span><p>কোনো লগইন নেই। আপনার হিসাব এই ডিভাইসেই থাকে।</p></div></article>
+        <article class="dashboard-panel dashboard-shortcuts-panel"><div class="panel-heading"><div><p class="eyebrow">সহজে শুরু করুন</p><h3>আপনার কাজ</h3></div></div><button type="button" class="dashboard-shortcut" data-go-page="calculator"><span class="shortcut-icon">⌗</span><span><strong>সব ক্যালকুলেটর</strong><small>যাকাত, জমি ও ফারায়েজের হিসাব</small></span><b aria-hidden="true">›</b></button><button type="button" class="dashboard-shortcut" data-go-page="library"><span class="shortcut-icon shortcut-book">▤</span><span><strong>সিরাজী পাঠাগার</strong><small>অধ্যায় ও দলিল দেখে নিন</small></span><b aria-hidden="true">›</b></button><div class="dashboard-private-note"><span aria-hidden="true">✓</span><p>কোনো লগইন নেই। আপনার হিসাব এই ডিভাইসেই থাকে।</p></div></article>
       </div>
     </section>
-    <section id="calculator" class="page" aria-labelledby="calcTitle" hidden>
-      <div class="page-heading"><p class="eyebrow">Hanafi Fiqh · হিসাব সহায়ক</p><h2 id="calcTitle">উত্তরাধিকার হিসাব</h2><p class="muted">ঋণ, কাফন-দাফন ও বৈধ অসিয়ত বাদ দেওয়ার পরের সম্পদ লিখুন।</p></div>
-      <form id="calcForm" novalidate>
-        <label class="field estate-field"><span>বণ্টনযোগ্য সম্পদ (৳)</span><input id="estate" name="estate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="যেমন 1000000" required></label>
-        <div class="heirs-heading"><div><h3>জীবিত ওয়ারিশ</h3><p class="muted">প্রযোজ্য ব্যক্তিদের সংখ্যা দিন</p></div><button type="button" id="clearBtn" class="text-button">মুছুন</button></div>
-        <div id="heirInputs" class="heir-grid"></div>
-        <p id="formError" class="error" role="alert" hidden></p>
-        <button class="primary-button" type="submit">হিসাব করুন <span aria-hidden="true">→</span></button>
-      </form>
-      <div id="results" class="results" hidden aria-live="polite"></div>
+    <section id="calculator" class="page calculator-page" aria-labelledby="calcTitle" hidden>
+      <div class="page-heading"><p class="eyebrow">AF-App · হিসাব সহায়ক</p><h2 id="calcTitle">ক্যালকুলেটরসমূহ</h2><p class="muted">প্রয়োজন অনুযায়ী একটি হিসাব বেছে নিন। প্রতিটি ক্যালকুলেটর আলাদা ভাবে কাজ করে।</p></div>
+      <div id="calculatorHub" class="calculator-hub">
+        <div class="calculator-card-grid">
+          <button class="calculator-card" type="button" data-open-calculator="faraid"><span class="calculator-card-icon">⌗</span><strong>ফারায়েজ হিসাব</strong><small>ওয়ারিশের তথ্য দিয়ে উত্তরাধিকার হিসাব করুন</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="zakat"><span class="calculator-card-icon">☾</span><strong>যাকাত হিসাব</strong><small>সম্পদ, নিসাব ও যাকাতের পরিমাণ হিসাব করুন</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="land"><span class="calculator-card-icon">▦</span><strong>জমি হিসাব</strong><small>শতাংশ, কাঠা, বিঘা, একর ও বর্গফুট রূপান্তর করুন</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="basic"><span class="calculator-card-icon">＋</span><strong>সাধারণ হিসাব</strong><small>যোগ, বিয়োগ, গুণ, ভাগ ও শতকরা বের করুন</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="share"><span class="calculator-card-icon">৳</span><strong>নির্ধারিত অংশের হিসাব</strong><small>একটি ভগ্নাংশের টাকার পরিমাণ বের করুন</small><b aria-hidden="true">›</b></button>
+        </div>
+        <p class="calculator-privacy-note">হিসাবগুলো এই ডিভাইসেই হয়। কোনো তথ্য অনলাইনে পাঠানো হয় না।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="faraid" hidden>
+        <button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button>
+        <div class="tool-heading"><span class="calculator-card-icon">⌗</span><div><h3>ফারায়েজ হিসাব</h3><p class="muted">বণ্টনযোগ্য সম্পদ ও জীবিত ওয়ারিশের তথ্য দিন।</p></div></div>
+        <form id="calcForm" novalidate>
+          <label class="field estate-field"><span>বণ্টনযোগ্য সম্পদ (৳)</span><input id="estate" name="estate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="যেমন 1000000" required></label>
+          <div class="heirs-heading"><div><h3>জীবিত ওয়ারিশ</h3><p class="muted">প্রযোজ্য ব্যক্তিদের সংখ্যা দিন</p></div><button type="button" id="clearBtn" class="text-button">মুছুন</button></div>
+          <div id="heirInputs" class="heir-grid"></div>
+          <p id="formError" class="error" role="alert" hidden></p>
+          <button class="primary-button" type="submit">হিসাব করুন <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="results" class="results" hidden aria-live="polite"></div>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="zakat" hidden>
+        <button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button>
+        <div class="tool-heading"><span class="calculator-card-icon">☾</span><div><h3>যাকাত হিসাব</h3><p class="muted">এক বছরের যাকাতযোগ্য সম্পদ ও এখন পরিশোধযোগ্য দেনা লিখুন।</p></div></div>
+        <form id="zakatForm" class="tool-form" novalidate>
+          <div class="tool-field-grid">
+            <label class="field"><span>নগদ ও ব্যাংকের টাকা (৳)</span><input id="zakatCash" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+            <label class="field"><span>স্বর্ণের বর্তমান মূল্য (৳)</span><input id="zakatGold" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+            <label class="field"><span>রুপার বর্তমান মূল্য (৳)</span><input id="zakatSilver" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+            <label class="field"><span>বিক্রির পণ্য ও ব্যবসার মজুত (৳)</span><input id="zakatTrade" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+            <label class="field"><span>ফেরত পাওয়ার আশা আছে এমন পাওনা (৳)</span><input id="zakatReceivable" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+            <label class="field"><span>এখন পরিশোধযোগ্য দেনা ও বিল (৳)</span><input id="zakatDebt" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+          </div>
+          <div class="nisab-card">
+            <h4>নিসাবের হিসাব</h4>
+            <label class="field"><span>নিসাবের ভিত্তি</span><select id="zakatNisabType"><option value="silver">রুপা · ৬১২.৩৬ গ্রাম</option><option value="gold">স্বর্ণ · ৮৭.৪৮ গ্রাম</option></select></label>
+            <label class="field"><span id="nisabPriceLabel">রুপার প্রতি গ্রামের দাম (৳)</span><input id="zakatNisabPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="আজকের দাম লিখুন"></label>
+            <p class="muted">স্থানীয় বাজারদর দেখে প্রতি গ্রামের দাম লিখুন। মিশ্র সম্পদের সাধারণ হানাফি হিসাবের জন্য রুপার নিসাব আগে থেকে বাছাই করা আছে।</p>
+          </div>
+          <label class="check-field"><input id="zakatYearComplete" type="checkbox"><span>আমার যাকাতের নির্ধারিত তারিখ এসেছে; পূর্ণ এক চান্দ্র বছর হয়েছে।</span></label>
+          <p id="zakatError" class="error" role="alert" hidden></p>
+          <button class="primary-button" type="submit">যাকাত হিসাব করুন <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="zakatResult" class="tool-result" hidden aria-live="polite"></div>
+        <p class="tool-note">এটি সাধারণ নগদ, স্বর্ণ-রুপা, ব্যবসার পণ্য ও আদায়যোগ্য পাওনার হিসাব। কৃষিপণ্য, পশু, জটিল ব্যবসা বা দীর্ঘমেয়াদি দেনার জন্য মুফতির পরামর্শ নিন।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="land" hidden>
+        <button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button>
+        <div class="tool-heading"><span class="calculator-card-icon">▦</span><div><h3>জমির পরিমাপ</h3><p class="muted">একটি এককে জমির পরিমাণ লিখে রূপান্তর ও সমান ভাগ দেখুন।</p></div></div>
+        <form id="landForm" class="tool-form" novalidate>
+          <div class="tool-field-grid"><label class="field"><span>জমির পরিমাণ</span><input id="landAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="যেমন ১০"></label><label class="field"><span>পরিমাপের একক</span><select id="landUnit"><option value="decimal">শতাংশ / শতক</option><option value="katha">কাঠা</option><option value="bigha">বিঘা</option><option value="sqft">বর্গফুট</option><option value="sqm">বর্গমিটার</option><option value="acre">একর</option><option value="hectare">হেক্টর</option></select></label><label class="field"><span>সমান ভাগের সংখ্যা</span><input id="landShares" type="number" min="1" step="1" inputmode="numeric" value="1"></label></div>
+          <p id="landError" class="error" role="alert" hidden></p><button class="primary-button" type="submit">জমির হিসাব দেখুন <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="landResult" class="tool-result" hidden aria-live="polite"></div>
+        <p class="tool-note">বাংলাদেশ ভূমি মন্ত্রণালয়ের প্রচলিত মান ব্যবহার করা হয়েছে: ১ শতাংশ = ৪৩৫.৬ বর্গফুট, ১ কাঠা ≈ ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা। এলাকাভেদে একক বদলাতে পারে—দলিল ও খতিয়ানের মাপ চূড়ান্ত ধরে নিন।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="basic" hidden>
+        <button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button>
+        <div class="tool-heading"><span class="calculator-card-icon">＋</span><div><h3>সাধারণ হিসাব</h3><p class="muted">দুটি সংখ্যার যোগ, বিয়োগ, গুণ, ভাগ বা শতকরা করুন।</p></div></div>
+        <form id="basicForm" class="tool-form" novalidate>
+          <div class="tool-field-grid"><label class="field"><span>প্রথম সংখ্যা</span><input id="basicFirst" type="number" step="any" inputmode="decimal" placeholder="সংখ্যা লিখুন"></label><label class="field"><span>হিসাবের ধরন</span><select id="basicOperation"><option value="add">যোগ (+)</option><option value="subtract">বিয়োগ (−)</option><option value="multiply">গুণ (×)</option><option value="divide">ভাগ (÷)</option><option value="percent">প্রথম সংখ্যার কত শতাংশ</option></select></label><label class="field"><span id="basicSecondLabel">দ্বিতীয় সংখ্যা</span><input id="basicSecond" type="number" step="any" inputmode="decimal" placeholder="সংখ্যা লিখুন"></label></div>
+          <p id="basicError" class="error" role="alert" hidden></p><button class="primary-button" type="submit">হিসাব করুন <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="basicResult" class="tool-result" hidden aria-live="polite"></div>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="share" hidden>
+        <button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button>
+        <div class="tool-heading"><span class="calculator-card-icon">৳</span><div><h3>নির্ধারিত অংশের হিসাব</h3><p class="muted">আগে থেকে জানা একটি ভগ্নাংশের টাকার পরিমাণ বের করুন।</p></div></div>
+        <form id="shareForm" class="tool-form" novalidate>
+          <div class="tool-field-grid"><label class="field"><span>বণ্টনযোগ্য সম্পদ (৳)</span><input id="shareEstate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="যেমন ১০০০০০"></label><label class="field"><span>নির্ধারিত অংশ</span><select id="shareFraction"><option value="1/2">১/২ · অর্ধেক</option><option value="1/3">১/৩</option><option value="1/4">১/৪</option><option value="1/6">১/৬</option><option value="1/8">১/৮</option><option value="2/3">২/৩</option><option value="custom">নিজে লিখব</option></select></label><label class="field custom-fraction" hidden><span>লব</span><input id="shareNumerator" type="number" min="0" step="1" value="1" inputmode="numeric"></label><label class="field custom-fraction" hidden><span>হর</span><input id="shareDenominator" type="number" min="1" step="1" value="1" inputmode="numeric"></label></div>
+          <p id="shareError" class="error" role="alert" hidden></p><button class="primary-button" type="submit">অংশের পরিমাণ দেখুন <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="shareResult" class="tool-result" hidden aria-live="polite"></div>
+        <p class="tool-note">এই সহায়কটি শুধু দেওয়া ভগ্নাংশের পরিমাণ বের করে। কোন ওয়ারিশ কত অংশ পাবেন, তা নির্ধারণ করে না; সে জন্য ফারায়েজ হিসাব বা যোগ্য মুফতির সাহায্য নিন।</p>
+      </div>
     </section>
     <section id="library" class="page" aria-labelledby="libraryTitle" hidden>
       <div class="page-heading"><p class="eyebrow">Siraji · পাঠাগার ও পড়াশোনা</p><h2 id="libraryTitle">সিরাজী পাঠাগার</h2><p class="muted">ধাপে ধাপে ফারায়েজ শিখুন, অথবা সিরাজী দলিল দেখুন।</p></div>
@@ -109,6 +177,6 @@
   <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><button class="nav-item active" data-page="dashboard"><span>▦</span><small>ড্যাশবোর্ড</small></button><button class="nav-item" data-page="calculator"><span>⌗</span><small>হিসাব</small></button><button class="nav-item" data-page="library"><span>▤</span><small>পাঠাগার</small></button><button class="nav-item" data-page="about"><span>◉</span><small>পরিচিতি</small></button><button class="nav-item" data-page="settings"><span>⚙</span><small>সেটিংস</small></button></nav>
   <div id="installPrompt" class="install-prompt" hidden><span>অফলাইনে ব্যবহারের জন্য অ্যাপটি যোগ করুন</span><button id="installAction" class="primary-button">ইনস্টল</button><button id="installDismiss" class="text-button">এখন নয়</button></div>
   <script src="data/siraji.js" defer></script>
-  <script src="app.js?v=18" defer></script>
+  <script src="app.js?v=19" defer></script>
 </body>
 </html>
