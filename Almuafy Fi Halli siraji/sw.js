@@ -1,5 +1,5 @@
-const CACHE='af-app-static-v21';
-const CORE=['./','./index.html','./fonts.css?v=19','./styles.css?v=21','./app.js?v=20','./data/siraji.json','./data/faraid-lessons.json','./data/siraji.js','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/logo-bg.jpg','./fonts/Bornomala-Regular.ttf','./fonts/Bornomala-Bold.ttf','./fonts/Amiri-Regular.ttf','./fonts/Amiri-Bold.ttf'];
+const CACHE='af-app-static-v22';
+const CORE=['./','./index.html','./fonts.css?v=19','./styles.css?v=22','./app.js?v=20','./data/siraji.json','./data/faraid-lessons.json','./data/siraji.js','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/logo-bg.jpg','./fonts/Bornomala-Regular.ttf','./fonts/Bornomala-Bold.ttf','./fonts/Amiri-Regular.ttf','./fonts/Amiri-Bold.ttf'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
