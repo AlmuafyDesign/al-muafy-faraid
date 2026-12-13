@@ -186,6 +186,38 @@ body{background:linear-gradient(180deg,#eff6fa 0,#f9fbfc 260px,#f6f8f9 100%)}
   .app-footer{display:none!important}
 }
 
+/* Siraji learning library */
+.library-tools{display:grid;gap:12px;margin:8px 0 16px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.library-mode-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:2px}
+.library-mode{flex:1;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:11px;background:#f7faf7;color:#49685a;font:inherit;font-weight:700;white-space:nowrap}
+.library-mode.active{background:var(--green);border-color:var(--green);color:white}
+.library-filters{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(150px,.8fr);gap:10px}
+.library-search-label,.library-category-label{display:grid;gap:5px;color:#557264;font-size:13px;font-weight:700}
+.library-search-label input,.library-category-label select{width:100%;min-height:44px;padding:9px 12px;border:1px solid #d4e2d9;border-radius:10px;background:#fff;color:#18382e;font:inherit;font-size:15px}
+.library-count{margin:0;color:var(--muted);font-size:13px}
+.library-content{gap:12px}
+.lesson-card{padding:0;overflow:hidden}
+.lesson-card>summary{gap:10px;padding:12px 4px;list-style:none}
+.lesson-card>summary::-webkit-details-marker{display:none}
+.lesson-card>summary::after{content:'＋';margin-left:auto;color:#789286;font-size:18px}
+.lesson-card[open]>summary::after{content:'−'}
+.lesson-card-title{display:grid;gap:2px;min-width:0}
+.lesson-card-title strong{font-size:16px;line-height:1.45}
+.lesson-card-title small{color:#75897f;font-weight:400}
+.lesson-body{padding:8px 4px 14px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.lesson-body p{margin:8px 0;color:#334d40;line-height:1.75;font-size:15px}
+.lesson-body h3,.lesson-body h4{margin:16px 0 7px;color:#0a5244;line-height:1.5}
+.lesson-body h3{font-size:19px}.lesson-body h4{font-size:16px}
+.lesson-body .lesson-bullet{padding-left:12px;border-left:2px solid #d9e9df}
+.lesson-body .lesson-arabic{font:19px/2 'Amiri',serif;text-align:right;direction:rtl;color:#173e34}
+.lesson-body .lesson-table-wrap{overflow:auto;margin:10px 0;border:1px solid #dce8e0;border-radius:10px}
+.lesson-body table{width:100%;border-collapse:collapse;font-size:14px}
+.lesson-body td,.lesson-body th{padding:8px 10px;border-bottom:1px solid #e2ebe5;text-align:left;white-space:normal}
+.lesson-body tr:first-child td{background:#eff6f1;color:#155341;font-weight:700}
+.lesson-source-note{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#f5f7ef;color:#66765c;font-size:13px;line-height:1.65}
+.library-empty{grid-column:1/-1}
+@media(max-width:640px){.library-tools{padding:11px}.library-filters{grid-template-columns:1fr}.library-mode{padding:8px 10px;font-size:14px}.lesson-body p{font-size:14px}}
+
 /* Oppo A5 Pro and other narrow phone layouts */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:480px){body{font-size:16px}.page{padding:16px 12px}.page-heading{margin-bottom:17px}.page h2{font-size:23px}.heir-card{padding:11px 10px;min-height:74px}.heir-card strong{font-size:16px;line-height:1.5}.stepper{gap:3px}.stepper button,.stepper input{min-width:46px;min-height:46px}.nav-item{min-height:56px}.nav-item small{font-size:11px}.primary-button,.secondary-button{min-height:50px}.text-button{min-height:46px}.result-title{align-items:flex-start;flex-wrap:wrap}.result-title .secondary-button{white-space:normal}.about-page{padding-bottom:105px}}

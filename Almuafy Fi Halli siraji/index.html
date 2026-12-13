@@ -10,8 +10,8 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="preload" href="fonts/Bornomala-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Bornomala-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=17">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="fonts.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <aside class="app-sidebar" aria-label="অ্যাপ মেনু">
@@ -59,8 +59,13 @@
       <div id="results" class="results" hidden aria-live="polite"></div>
     </section>
     <section id="library" class="page" aria-labelledby="libraryTitle" hidden>
-      <div class="page-heading"><p class="eyebrow">Siraji · Local library</p><h2 id="libraryTitle">সিরাজী পাঠাগার</h2><p class="muted">অধ্যায় অনুযায়ী সংরক্ষিত পাঠ ও দলিল।</p></div>
-      <div id="libraryContent" class="library-content"><div class="empty-state">পাঠাগারের জন্য <code>data/siraji.json</code>-এ বিষয়বস্তু যোগ করুন।</div></div>
+      <div class="page-heading"><p class="eyebrow">Siraji · পাঠাগার ও পড়াশোনা</p><h2 id="libraryTitle">সিরাজী পাঠাগার</h2><p class="muted">ধাপে ধাপে ফারায়েজ শিখুন, অথবা সিরাজী দলিল দেখুন।</p></div>
+      <div class="library-tools">
+        <div class="library-mode-tabs" role="tablist" aria-label="পাঠাগারের বিভাগ"><button class="library-mode active" type="button" role="tab" aria-selected="true" data-library-mode="lessons">ফারায়েজ পাঠ্যক্রম</button><button class="library-mode" type="button" role="tab" aria-selected="false" data-library-mode="dalils">সিরাজী দলিল</button></div>
+        <div class="library-filters"><label class="library-search-label"><span>বিষয় খুঁজুন</span><input id="librarySearch" type="search" placeholder="যেমন: আওল, ওয়ারিশ, মুনাসাখা" autocomplete="off"></label><label class="library-category-label"><span>পাঠের বিভাগ</span><select id="libraryCategory"><option value="all">সব বিভাগ</option></select></label></div>
+        <p id="libraryCount" class="library-count" aria-live="polite"></p>
+      </div>
+      <div id="libraryContent" class="library-content"><div class="empty-state">পাঠাগার লোড হচ্ছে…</div></div>
     </section>
     <section id="about" class="page about-page" aria-labelledby="aboutTitle" hidden>
       <div class="page-heading"><p class="eyebrow">পরিচিতি · About</p><h2 id="aboutTitle">আমার সম্পর্কে</h2><p class="muted">আল মুয়াফি সিরাজী অ্যাপের নির্মাতা ও পরিচালকের পরিচিতি।</p></div>
@@ -104,6 +109,6 @@
   <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><button class="nav-item active" data-page="dashboard"><span>▦</span><small>ড্যাশবোর্ড</small></button><button class="nav-item" data-page="calculator"><span>⌗</span><small>হিসাব</small></button><button class="nav-item" data-page="library"><span>▤</span><small>পাঠাগার</small></button><button class="nav-item" data-page="about"><span>◉</span><small>পরিচিতি</small></button><button class="nav-item" data-page="settings"><span>⚙</span><small>সেটিংস</small></button></nav>
   <div id="installPrompt" class="install-prompt" hidden><span>অফলাইনে ব্যবহারের জন্য অ্যাপটি যোগ করুন</span><button id="installAction" class="primary-button">ইনস্টল</button><button id="installDismiss" class="text-button">এখন নয়</button></div>
   <script src="data/siraji.js" defer></script>
-  <script src="app.js?v=17" defer></script>
+  <script src="app.js?v=18" defer></script>
 </body>
 </html>
