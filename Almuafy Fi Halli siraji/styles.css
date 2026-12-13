@@ -451,7 +451,9 @@ main{padding:0 24px 28px}
   html,body{width:200mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#142923!important}
   main{width:200mm!important;max-width:200mm!important;margin:0!important;padding:0!important}
   .page.active{display:block!important;width:200mm!important;max-width:200mm!important;margin:0!important;padding:0!important}
-  .page.active>:not(#results){display:none!important}
+  .page.active>:not(.calculator-tool){display:none!important}
+  .page.active>.calculator-tool{display:block!important;width:200mm!important;max-width:200mm!important;margin:0!important;padding:0!important}
+  .page.active>.calculator-tool>:not(#results){display:none!important}
   #results{display:block!important;width:200mm!important;max-width:200mm!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;overflow:visible!important}
   #results>:not(.print-report){display:none!important}
   #results .print-report{display:block!important;position:static!important;visibility:visible!important;width:200mm!important;max-width:200mm!important;max-height:287mm!important;height:auto!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;zoom:var(--print-zoom,1)!important;color:#142923!important;font:400 7.4pt/1.16 'Bornomala',sans-serif!important;break-inside:avoid!important;break-after:avoid!important;page-break-inside:avoid!important;page-break-after:avoid!important}
