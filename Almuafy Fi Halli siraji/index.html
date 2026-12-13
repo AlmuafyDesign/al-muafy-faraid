@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/Bornomala-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/Bornomala-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="fonts.css?v=19">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
   <aside class="app-sidebar" aria-label="অ্যাপ মেনু">
@@ -56,6 +56,11 @@
           <button class="calculator-card" type="button" data-open-calculator="land"><span class="calculator-card-icon">▦</span><strong>জমি হিসাব</strong><small>শতাংশ, কাঠা, বিঘা, একর ও বর্গফুট রূপান্তর করুন</small><b aria-hidden="true">›</b></button>
           <button class="calculator-card" type="button" data-open-calculator="basic"><span class="calculator-card-icon">＋</span><strong>সাধারণ হিসাব</strong><small>যোগ, বিয়োগ, গুণ, ভাগ ও শতকরা বের করুন</small><b aria-hidden="true">›</b></button>
           <button class="calculator-card" type="button" data-open-calculator="share"><span class="calculator-card-icon">৳</span><strong>নির্ধারিত অংশের হিসাব</strong><small>একটি ভগ্নাংশের টাকার পরিমাণ বের করুন</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="fitra"><span class="calculator-card-icon">🌙</span><strong>ফিতরা হিসাব</strong><small>পরিবারের সদস্য ও জনপ্রতি হারে মোট হিসাব</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="qurbani"><span class="calculator-card-icon">🐄</span><strong>কুরবানি হিসাব</strong><small>পশুর বয়স, শরিক ও আনুমানিক খরচ</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="mahr"><span class="calculator-card-icon">💍</span><strong>দেনমোহর হিসাব</strong><small>মোট দেনমোহর, পরিশোধ ও বাকি অংশ</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="hijri"><span class="calculator-card-icon">📅</span><strong>তারিখ রূপান্তর</strong><small>বাংলা, ইংরেজি ও হিজরি তারিখ দেখুন</small><b aria-hidden="true">›</b></button>
+          <button class="calculator-card" type="button" data-open-calculator="tasbih"><span class="calculator-card-icon">📿</span><strong>যিকির ও তাসবিহ</strong><small>লক্ষ্য ধরে ডিজিটাল তাসবিহ গণনা</small><b aria-hidden="true">›</b></button>
         </div>
         <p class="calculator-privacy-note">হিসাবগুলো এই ডিভাইসেই হয়। কোনো তথ্য অনলাইনে পাঠানো হয় না।</p>
       </div>
@@ -109,11 +114,7 @@
       <div class="calculator-tool" data-calculator-panel="basic" hidden>
         <button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button>
         <div class="tool-heading"><span class="calculator-card-icon">＋</span><div><h3>সাধারণ হিসাব</h3><p class="muted">দুটি সংখ্যার যোগ, বিয়োগ, গুণ, ভাগ বা শতকরা করুন।</p></div></div>
-        <form id="basicForm" class="tool-form" novalidate>
-          <div class="tool-field-grid"><label class="field"><span>প্রথম সংখ্যা</span><input id="basicFirst" type="number" step="any" inputmode="decimal" placeholder="সংখ্যা লিখুন"></label><label class="field"><span>হিসাবের ধরন</span><select id="basicOperation"><option value="add">যোগ (+)</option><option value="subtract">বিয়োগ (−)</option><option value="multiply">গুণ (×)</option><option value="divide">ভাগ (÷)</option><option value="percent">প্রথম সংখ্যার কত শতাংশ</option></select></label><label class="field"><span id="basicSecondLabel">দ্বিতীয় সংখ্যা</span><input id="basicSecond" type="number" step="any" inputmode="decimal" placeholder="সংখ্যা লিখুন"></label></div>
-          <p id="basicError" class="error" role="alert" hidden></p><button class="primary-button" type="submit">হিসাব করুন <span aria-hidden="true">→</span></button>
-        </form>
-        <div id="basicResult" class="tool-result" hidden aria-live="polite"></div>
+        <div class="digital-calculator" aria-label="সাধারণ ক্যালকুলেটর"><output id="basicDisplay" class="digital-display" aria-live="polite">০</output><div class="digital-expression-row"><p id="basicExpression" class="digital-expression">হিসাব শুরু করুন</p><button type="button" data-calc-key="backspace" class="digital-delete" aria-label="শেষ অঙ্ক মুছুন">⌫</button></div><div id="basicKeypad" class="digital-keypad"><button type="button" data-calc-key="clear" class="key utility">AC</button><button type="button" data-calc-key="sign" class="key utility">±</button><button type="button" data-calc-key="percent" class="key utility">%</button><button type="button" data-calc-key="divide" class="key operator">÷</button><button type="button" data-calc-key="7" class="key">৭</button><button type="button" data-calc-key="8" class="key">৮</button><button type="button" data-calc-key="9" class="key">৯</button><button type="button" data-calc-key="multiply" class="key operator">×</button><button type="button" data-calc-key="4" class="key">৪</button><button type="button" data-calc-key="5" class="key">৫</button><button type="button" data-calc-key="6" class="key">৬</button><button type="button" data-calc-key="subtract" class="key operator">−</button><button type="button" data-calc-key="1" class="key">১</button><button type="button" data-calc-key="2" class="key">২</button><button type="button" data-calc-key="3" class="key">৩</button><button type="button" data-calc-key="add" class="key operator">+</button><button type="button" data-calc-key="0" class="key key-zero">০</button><button type="button" data-calc-key="decimal" class="key">.</button><button type="button" data-calc-key="equals" class="key equals">=</button></div></div>
       </div>
       <div class="calculator-tool" data-calculator-panel="share" hidden>
         <button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button>
@@ -124,6 +125,31 @@
         </form>
         <div id="shareResult" class="tool-result" hidden aria-live="polite"></div>
         <p class="tool-note">এই সহায়কটি শুধু দেওয়া ভগ্নাংশের পরিমাণ বের করে। কোন ওয়ারিশ কত অংশ পাবেন, তা নির্ধারণ করে না; সে জন্য ফারায়েজ হিসাব বা যোগ্য মুফতির সাহায্য নিন।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="fitra" hidden>
+        <div class="tool-route"><button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button><div><button type="button" class="tool-route-step" data-calculator-prev aria-label="আগের ক্যালকուլেটর">‹ আগের</button><button type="button" class="tool-route-step" data-calculator-next>পরের ›</button></div></div>
+        <div class="tool-heading"><span class="calculator-card-icon">🌙</span><div><h3>ফিতরা হিসাব</h3><p class="muted">পরিবারের সদস্যসংখ্যা ও আপনার এলাকার জনপ্রতি হার দিন।</p></div></div>
+        <form id="fitraForm" class="tool-form" novalidate><div class="tool-field-grid"><label class="field"><span>যাঁদের পক্ষ থেকে দেবেন, মোট সদস্য</span><input id="fitraPeople" type="number" min="1" step="1" inputmode="numeric" value="1"></label><label class="field"><span>জনপ্রতি ফিতরার হার (৳)</span><input id="fitraRate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="স্থানীয় ঘোষিত হার লিখুন"></label></div><p id="fitraError" class="error" role="alert" hidden></p><button class="primary-button" type="submit">মোট ফিতরা দেখুন <span aria-hidden="true">→</span></button></form><div id="fitraResult" class="tool-result" hidden aria-live="polite"></div><p class="tool-note">জনপ্রতি হার স্থানীয় কর্তৃপক্ষ/আলেমদের চলতি বছরের ঘোষণামতো লিখুন। এটি মোট টাকার গুণফল দেখায়।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="qurbani" hidden>
+        <div class="tool-route"><button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button><div><button type="button" class="tool-route-step" data-calculator-prev>‹ আগের</button><button type="button" class="tool-route-step" data-calculator-next>পরের ›</button></div></div>
+        <div class="tool-heading"><span class="calculator-card-icon">🐄</span><div><h3>কুরবানি হিসাব</h3><p class="muted">পশুর ধরন, বয়স ও শরিকের সংখ্যা যাচাই করুন।</p></div></div>
+        <form id="qurbaniForm" class="tool-form" novalidate><div class="tool-field-grid"><label class="field"><span>পশুর ধরন</span><select id="qurbaniSpecies"><option value="goat">ছাগল / ভেড়া</option><option value="cow">গরু / মহিষ</option><option value="camel">উট</option></select></label><label class="field"><span>সম্পূর্ণ চান্দ্র বছর (বয়স)</span><input id="qurbaniAge" type="number" min="0" step="1" inputmode="numeric" placeholder="পূর্ণ বছর লিখুন"></label><label class="field"><span>শরিকের সংখ্যা</span><input id="qurbaniShares" type="number" min="1" max="7" step="1" inputmode="numeric" value="1"></label><label class="field"><span>পশুর মোট দাম (ঐচ্ছিক, ৳)</span><input id="qurbaniPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="দাম লিখলে ভাগের খরচ দেখাবে"></label></div><p id="qurbaniError" class="error" role="alert" hidden></p><button class="primary-button" type="submit">শরিকের হিসাব দেখুন <span aria-hidden="true">→</span></button></form><div id="qurbaniResult" class="tool-result" hidden aria-live="polite"></div><p class="tool-note">সাধারণ হানাফি বয়স: ছাগল/ভেড়া ১, গরু/মহিষ ২, উট ৫ পূর্ণ চান্দ্র বছর; বড় পশুতে সর্বোচ্চ ৭ শরিক। <a href="https://darulifta.dud.edu.in/faq/137/2" target="_blank" rel="noopener">দারুল উলূম ওয়াকফ দেওবন্দের ফতোয়া</a>। পশুর স্বাস্থ্য, ত্রুটি ও অন্যান্য শর্ত মুফতির কাছে যাচাই করুন।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="mahr" hidden>
+        <div class="tool-route"><button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button><div><button type="button" class="tool-route-step" data-calculator-prev>‹ আগের</button><button type="button" class="tool-route-step" data-calculator-next>পরের ›</button></div></div>
+        <div class="tool-heading"><span class="calculator-card-icon">💍</span><div><h3>দেনমোহর হিসাব</h3><p class="muted">নির্ধারিত দেনমোহর থেকে পরিশোধিত টাকা বাদ দিন।</p></div></div>
+        <form id="mahrForm" class="tool-form" novalidate><div class="tool-field-grid"><label class="field"><span>মোট নির্ধারিত দেনমোহর (৳)</span><input id="mahrTotal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="মোট পরিমাণ"></label><label class="field"><span>এ পর্যন্ত পরিশোধ (৳)</span><input id="mahrPaid" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label></div><p id="mahrError" class="error" role="alert" hidden></p><button class="primary-button" type="submit">বাকি দেনমোহর দেখুন <span aria-hidden="true">→</span></button></form><div id="mahrResult" class="tool-result" hidden aria-live="polite"></div><p class="tool-note">এটি শুধু দেওয়া অঙ্কের বিয়োগফল। দেনমোহরের নির্ধারণ, আদায় বা মাফের শরয়ী/আইনি অবস্থা নির্ধারণ করে না।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="hijri" hidden>
+        <div class="tool-route"><button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button><div><button type="button" class="tool-route-step" data-calculator-prev>‹ আগের</button><button type="button" class="tool-route-step" data-calculator-next>পরের ›</button></div></div>
+        <div class="tool-heading"><span class="calculator-card-icon">📅</span><div><h3>তারিখ রূপান্তর</h3><p class="muted">একটি ইংরেজি তারিখের বাংলা ও সম্ভাব্য হিজরি তারিখ দেখুন।</p></div></div>
+        <form id="hijriForm" class="tool-form"><label class="field"><span>ইংরেজি তারিখ</span><input id="calendarDate" type="date"></label><button class="primary-button" type="submit">তারিখ দেখুন <span aria-hidden="true">→</span></button></form><div id="hijriResult" class="tool-result" hidden aria-live="polite"></div><p class="tool-note">হিজরি তারিখ চাঁদ দেখা ও স্থানীয় ঘোষণার কারণে একদিন এদিক-ওদিক হতে পারে।</p>
+      </div>
+      <div class="calculator-tool" data-calculator-panel="tasbih" hidden>
+        <div class="tool-route"><button class="tool-back" type="button" data-calculator-back>‹ সব ক্যালকুলেটর</button><div><button type="button" class="tool-route-step" data-calculator-prev>‹ আগের</button><button type="button" class="tool-route-step" data-calculator-next>পরের ›</button></div></div>
+        <div class="tool-heading"><span class="calculator-card-icon">📿</span><div><h3>যিকির ও তাসবিহ</h3><p class="muted">যিকির পড়তে পড়তে বড় বোতামে চাপুন।</p></div></div>
+        <div class="tasbih-card"><label class="field"><span>লক্ষ্য</span><select id="tasbihGoal"><option value="33">৩৩ বার</option><option value="100">১০০ বার</option><option value="custom">নিজের লক্ষ্য</option></select></label><label id="tasbihCustomWrap" class="field" hidden><span>নিজের লক্ষ্যসংখ্যা</span><input id="tasbihCustomGoal" type="number" min="1" step="1" value="33" inputmode="numeric"></label><div class="tasbih-count" id="tasbihCount" aria-live="polite">٠</div><p class="muted" id="tasbihProgress">লক্ষ্য: ৩৩</p><button id="tasbihTap" type="button" class="tasbih-tap" aria-label="একবার গণনা করুন">গণনা করুন</button><button id="tasbihReset" type="button" class="secondary-button">আবার শুরু</button></div>
       </div>
     </section>
     <section id="library" class="page" aria-labelledby="libraryTitle" hidden>
@@ -177,6 +203,6 @@
   <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন"><button class="nav-item active" data-page="dashboard"><span>▦</span><small>ড্যাশবোর্ড</small></button><button class="nav-item" data-page="calculator"><span>⌗</span><small>হিসাব</small></button><button class="nav-item" data-page="library"><span>▤</span><small>পাঠাগার</small></button><button class="nav-item" data-page="about"><span>◉</span><small>পরিচিতি</small></button><button class="nav-item" data-page="settings"><span>⚙</span><small>সেটিংস</small></button></nav>
   <div id="installPrompt" class="install-prompt" hidden><span>অফলাইনে ব্যবহারের জন্য অ্যাপটি যোগ করুন</span><button id="installAction" class="primary-button">ইনস্টল</button><button id="installDismiss" class="text-button">এখন নয়</button></div>
   <script src="data/siraji.js" defer></script>
-  <script src="app.js?v=19" defer></script>
+   <script src="app.js?v=20" defer></script>
 </body>
 </html>
